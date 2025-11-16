@@ -1,0 +1,624 @@
+/* ---padrão--- */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'FS';
+    src: url('../../fonts/Friendly\ Schoolmates\ \(Regular\)\ Font\ by\ Situjuh\ \(7NTypes\).otf')
+}
+
+@font-face {
+    font-family: 'RG';
+    src: url('../../fonts/Coolvetica\ Rg.otf')
+}
+
+@font-face {
+    font-family: 'RG Cond';
+    src: url('../../fonts/Coolvetica\ Rg\ Cond.otf')
+}
+
+@font-face {
+    font-family: 'GRT';
+    src: url('../../fonts/Garet-Book.otf')
+}
+
+body {
+    background-color: #fff4ef;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---padrão--- */
+
+/* ---header--- */
+
+header {
+    width: 100%;
+    height: 15vh;
+    background-color: #81a969;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.5vh;
+    position: relative;
+}
+
+header .esq {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+header .esq .logoEco {
+    height: 10vh;
+}
+
+header .esq .logoNome {
+    height: 10vh;
+}
+
+header .mid {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'RG Cond';
+}
+
+header .mid ul {
+    /* position: relative; */
+    /* padding: 0; */
+    /* margin: 0; */
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5vh;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+header .mid ul a {
+    text-decoration: none;
+    color: #4c3320;
+}
+
+header .mid ul li {
+    color: #4c3320;
+    cursor: pointer;
+    transition: .3s;
+    letter-spacing: 3px;
+    padding: 0;
+}
+
+header .mid ul li:hover {
+    color: #fff4ef;
+}
+
+
+header .mid .pgn {
+    color: #fff4ef;
+}
+
+header .mid ul .bar {
+    width: 3.5px;
+    height: 1.3em;
+    background-color: #4c3320;
+    border-radius: 1px;
+    flex-shrink: 0;
+}
+
+header .dir {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    font-size: 1.2rem;
+    color: #4c3320;
+    font-family: 'GRT';
+}
+
+header .dir i {
+    font-size: 2.5rem;
+}
+
+/* ---header--- */
+header .mid ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5vh;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+header .mid ul a {
+    text-decoration: none;
+    color: #4c3320;
+}
+
+header .mid ul li {
+    color: #4c3320;
+    cursor: pointer;
+    transition: .3s;
+    letter-spacing: 3px;
+    padding: 0;
+}
+
+/* --- DROPDOWN--- */
+.dropdown {
+    position: relative;
+    z-index: 2000;
+    padding: 0;
+}
+
+.dropdown::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background: transparent;
+    z-index: 2050;
+}
+
+.dropdown-main-link {
+    cursor: pointer;
+    transition: color 0.3s ease;
+    display: inline-block;
+    position: relative;
+}
+
+.dropdown-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+    pointer-events: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background-color: #99b986;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    list-style: none;
+    min-width: 200px;
+    z-index: 2100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    gap: 10px !important;
+    padding: 10px;
+}
+
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+    top: calc(100% - -10px);
+}
+
+.dropdown.show .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+    top: calc(100% - -10px);
+}
+
+
+.dropdown-content .line {
+    width: 80%;
+    height: 2px;
+    background-color: #4c3320;
+    border-radius: 1px;
+}
+
+.dropdown-content li {
+    width: 100%;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease;
+    border-radius: 7px;
+}
+
+.dropdown-content li a {
+    text-decoration: none;
+    color: #4c3320;
+    font-family: 'RG Cond';
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: block;
+    width: 100%;
+    padding: 6px 2px;
+}
+
+.dropdown-content li:hover {
+    background-color: #617e51;
+}
+
+/* ---header--- */
+
+/* ---main--- */
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5vh;
+    padding: 10vh;
+}
+
+main .top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+main .top h1 {
+    font-family: 'FS';
+    font-size: 4rem;
+    color: #4c3320;
+}
+
+main .container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-around;
+    /* border: 2px solid black; */
+    width: 80%;
+    gap: 7vh;
+}
+
+main .container .container-check {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+}
+
+.title-check-div {
+    display: flex;
+}
+
+main .container .container-check .txt-div {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    padding: .5vh;
+}
+
+main .container .container-check .txt-div:hover {
+    cursor: pointer;
+}
+
+main .container .container-check .txt-div p {
+    color: #4c3320;
+    font-size: 1.5rem;
+    font-family: 'GRT';
+    /* width: 85%; */
+}
+
+main .container .container-check .txt-div i {
+    transition: transform 0.3s ease;
+    color: #4c3320;
+    font-size: 1.7rem;
+}
+
+main .container .container-check.expanded .txt-div i {
+    transform: rotate(180deg);
+}
+
+main .container .container-check .content-checkbox {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+    padding: 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-left: 15px;
+}
+
+main .container .container-check.expanded .content-checkbox {
+    max-height: 300px;
+    /* padding: 15px 10px; */
+    width: 100%;
+}
+
+main .container .container-check .content-checkbox p {
+    font-family: 'GRT';
+    color: #4c3320;
+    line-height: 1.4;
+    font-size: 1.18rem;
+    width: 60%;
+}
+
+main .container .container-check .content-checkbox h6 {
+    font-family: 'RG';
+    letter-spacing: 1.5px;
+    color: #4c3320;
+    font-weight: bold;
+    font-size: 2rem;
+    margin-top: 5px;
+}
+
+main .container .container-check .content-checkbox .estrelas {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: gold;
+}
+
+main .container .container-check .content-checkbox .estrelas p {
+    width: 100%;
+}
+
+/* ---checkbox--- */
+
+.check {
+    cursor: pointer;
+    position: relative;
+    margin: auto;
+    width: 25px;
+    height: 25px;
+    -webkit-tap-highlight-color: transparent;
+    transform: translate3d(0, 0, 0);
+}
+
+.check:before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(34, 50, 84, 0.03);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.check svg {
+    width: 25px;
+    height: 25px;
+    position: relative;
+    z-index: 1;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke: #c8ccd4;
+    stroke-width: 1.5;
+    transform: translate3d(0, 0, 0);
+    transition: all 0.2s ease;
+}
+
+.check svg path {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 0;
+}
+
+.check svg polyline {
+    stroke-dasharray: 22;
+    stroke-dashoffset: 66;
+}
+
+.check:hover:before {
+    opacity: 1;
+}
+
+.check:hover svg {
+    stroke: #4285f4;
+}
+
+.checklist-cbx:checked+.check svg {
+    stroke: #4285f4;
+}
+
+.checklist-cbx:checked+.check svg path {
+    stroke-dashoffset: 60;
+    transition: all 0.3s linear;
+}
+
+.checklist-cbx:checked+.check svg polyline {
+    stroke-dashoffset: 42;
+    transition: all 0.2s linear;
+    transition-delay: 0.15s;
+}
+
+.checklist-cbx:not(:checked)+.check svg {
+    stroke: #c8ccd4;
+}
+
+.checklist-cbx:not(:checked)+.check svg path {
+    stroke-dashoffset: 0;
+    transition: all 0.3s linear;
+    transition-delay: 0.15s;
+}
+
+.checklist-cbx:not(:checked)+.check svg polyline {
+    stroke-dashoffset: 66;
+    transition: all 0.2s linear;
+}
+
+
+/* ---checkbox--- */
+
+
+/* ---main--- */
+
+@media (max-width: 1200px) {
+
+    main {
+        padding: 5vh;
+        gap: 3vh;
+    }
+
+    main .container {
+        width: 90%;
+        gap: 5vh;
+    }
+
+    main .container .container-check .content-checkbox p {
+        width: 75%;
+        font-size: 1.1rem;
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    header {
+        height: auto;
+        /* flex-direction: column; */
+        padding: 1.5vh;
+        gap: 10px;
+    }
+
+    header .mid {
+        position: static;
+        transform: none;
+    }
+
+    header .mid ul {
+        flex-direction: column;
+        gap: 1.5vh;
+        font-size: 1.2rem;
+    }
+
+    header .mid ul .bar {
+        display: none;
+    }
+
+    .dropdown:hover .dropdown-content {
+        top: calc(100% - -5px);
+    }
+
+    .dropdown.show .dropdown-content {
+        top: calc(100% - -5px);
+    }
+
+    main {
+        padding: 3vh 1vh;
+        gap: 3vh;
+    }
+
+    main .top h1 {
+        font-size: 3rem;
+    }
+
+    main .container {
+        width: 95%;
+        gap: 4vh;
+    }
+
+    main .container .container-check .txt-div p {
+        font-size: 1.3rem;
+    }
+
+    main .container .container-check .txt-div i {
+        font-size: 1.5rem;
+    }
+
+    main .container .container-check .content-checkbox h6 {
+        font-size: 1.5rem;
+    }
+
+    main .container .container-check .content-checkbox p {
+        width: 100%;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+
+    header .esq .logoEco,
+    header .esq .logoNome {
+        height: 7vh;
+    }
+
+    header .dir {
+        font-size: 1rem;
+    }
+
+    header .dir i {
+        font-size: 2rem;
+    }
+
+    main {
+        padding: 2vh 1vh;
+        gap: 2vh;
+    }
+
+    main .top h1 {
+        font-size: 2.5rem;
+    }
+
+    main .container {
+        gap: 3vh;
+    }
+
+    main .container .container-check .txt-div {
+        align-items: flex-start;
+    }
+
+    main .container .container-check .txt-div p {
+        font-size: 1.1rem;
+    }
+
+    main .container .container-check .txt-div i {
+        font-size: 1.3rem;
+    }
+
+    main .container .container-check .content-checkbox {
+        margin-left: 0;
+        padding: 0 5px;
+    }
+
+    main .container .container-check .content-checkbox h6 {
+        font-size: 1.2rem;
+    }
+
+    main .container .container-check .content-checkbox p {
+        font-size: 0.95rem;
+    }
+
+    .check {
+        width: 20px;
+        height: 20px;
+    }
+
+    .check svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .check:before {
+        top: -8px;
+        left: -8px;
+        width: 36px;
+        height: 36px;
+    }
+}

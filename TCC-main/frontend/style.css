@@ -1,0 +1,1026 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+@font-face {
+    font-family: 'FS';
+    src: url('../fonts/Friendly\ Schoolmates\ \(Regular\)\ Font\ by\ Situjuh\ \(7NTypes\).otf')
+}
+
+@font-face {
+    font-family: 'RG';
+    src: url('../fonts/Coolvetica\ Rg.otf')
+}
+
+@font-face {
+    font-family: 'RG Cond';
+    src: url('../fonts/Coolvetica\ Rg\ Cond.otf Rg.otf')
+}
+
+@font-face {
+    font-family: 'GRT';
+    src: url('../fonts/Garet-Book.otf')
+}
+
+body {
+    background-color: #f9f9f9;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 30px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 5;
+}
+
+.logo {
+    width: 15vw;
+    height: 12vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo .ball {
+    background-color: #81a969;
+    height: 12vh;
+    width: 12vh;
+    border-radius: 50%;
+    z-index: -1;
+    position: absolute;
+    left: 0;
+}
+
+.logo img {
+    width: 11vh;
+    position: absolute;
+    z-index: 1;
+    left: .5vh;
+}
+
+.botoes-header input {
+    display: none;
+}
+
+.botoes-header {
+    --container_width: 450px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #000000;
+    width: var(--container_width);
+    overflow: hidden;
+    /* border: 1px solid rgba(53, 52, 52, 0.226); */
+}
+
+.botoes-header label {
+    text-decoration: none;
+    color: #23551b;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: 0.5S;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    width: 100%;
+}
+
+.botoes-header .selection {
+    display: none;
+    position: absolute;
+    height: 100%;
+    width: calc(var(--container_width) / 4);
+    z-index: 0;
+    left: 0;
+    top: 0;
+    transition: .15s ease;
+}
+
+.botoes-header label:has(input:checked) {
+    color: #fff;
+}
+
+.botoes-header label:has(input:checked)~.selection {
+    background-color: #23551b;
+    display: inline-block;
+}
+
+.botoes-header label:nth-child(1):has(input:checked)~.selection {
+    transform: translateX(calc(var(--container_width) * 0/4));
+}
+
+.botoes-header label:nth-child(2):has(input:checked)~.selection {
+    transform: translateX(calc(var(--container_width) * 1/4));
+}
+
+.botoes-header label:nth-child(3):has(input:checked)~.selection {
+    transform: translateX(calc(var(--container_width) * 2/4));
+}
+
+.botoes-header label:nth-child(4):has(input:checked)~.selection {
+    transform: translateX(calc(var(--container_width) * 3/4));
+}
+
+.botoes-header label:nth-child(1):hover,
+.botoes-header .ativo:nth-child(1) {
+    background-color: #23551b;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    color: #fff;
+}
+
+.botoes-header label:nth-child(2):hover,
+.botoes-header .ativo:nth-child(2) {
+    background-color: #23551b;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    color: #fff;
+}
+
+.botoes-header label:nth-child(3):hover,
+.botoes-header .ativo:nth-child(3) {
+    background-color: #23551b;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    color: #fff;
+}
+
+.botoes-header label:nth-child(4):hover,
+.botoes-header .ativo:nth-child(4) {
+    background-color: #23551b;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    color: #fff;
+}
+
+.botoes-header label:hover {
+    background-color: #23551b;
+    color: #fff;
+    transition: 0.5S;
+}
+
+.parallax {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 1;
+}
+
+
+#nome {
+    position: absolute;
+    width: 40vw;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.img-parallax {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+    pointer-events: none;
+    will-change: transform;
+    z-index: 2;
+}
+
+.container-1 {
+    position: relative;
+    background-color: #173315;
+    padding: 100px;
+    z-index: 2;
+    margin-top: -15;
+    transform: translateZ(0);
+}
+
+.container-1 h2 {
+    font-size: 6rem;
+    color: #81a969;
+    margin-bottom: 20px;
+    font-family: 'FS';
+}
+
+.texto-boas-vindas {
+    font-size: 1.5rem;
+    color: #81a969;
+    font-weight: 300;
+    width: 45%;
+    margin-bottom: 20px;
+}
+
+.texto-redirecionamento {
+    font-size: 1em;
+    color: #5e2c20;
+    font-weight: 300;
+}
+
+
+/*---------------------- BOTÕES MODAIS -----------------------*/
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0 50px;
+}
+
+.botoes-modal button {
+    background-color: #8bb174;
+    color: #5e2c20;
+    border: 2px solid #5e2c20;
+    padding: 15px 25px;
+    margin-right: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.botoes-modal button:hover {
+    background-color: #6f9658;
+}
+
+
+/*-------------------- MODAL -------------------------*/
+
+#fundoModal,
+#modal,
+#fundoModal2,
+#modal2 {
+    transition: 0.5s;
+    opacity: 1;
+    pointer-events: all;
+}
+
+#fundoModal,
+#fundoModal2 {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.556);
+    z-index: 10;
+    transition: 0.5s;
+}
+
+#modal {
+    overflow-y: auto;
+}
+
+#modal,
+#modal2 {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    z-index: 10;
+
+    background-color: #fbe6dc;
+
+    width: 600px;
+    max-width: 90%;
+
+    max-height: 75vh;
+
+
+    padding: 45px;
+    border-radius: 15px;
+    transition: 0.5s;
+}
+
+#modal.hide,
+#fundoModal.hide,
+#modal2.hide,
+#fundoModal2.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#modal.hide,
+#modal2.hide {
+    top: 0;
+}
+
+#fecharModal,
+#fecharModal2 {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    background-color: #8bb174;
+    color: #5e2c20;
+    border: 2px solid #5e2c20;
+    transition: .3s ease;
+}
+
+#fecharModal:hover,
+#fecharModal2:hover {
+    background-color: #173315;
+    color: #8bb174;
+    border: 2px solid #8bb174;
+}
+
+.form-control {
+    position: relative;
+    margin: 20px 0 40px;
+    width: 390px;
+}
+
+.form-control input {
+    background-color: transparent;
+    border: 0;
+    border-bottom: 2px #5e2c20 solid;
+    display: block;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 16px;
+    color: #5e2c20;
+    padding-left: 10px;
+}
+
+.form-control input:focus,
+.form-control input:valid {
+    outline: 0;
+    border-bottom-color: #9f5542;
+}
+
+.form-control label {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    pointer-events: none;
+}
+
+.form-control label span {
+    display: inline-block;
+    font-size: 18px;
+    min-width: 5px;
+    color: #5e2c20;
+    transition: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.form-control input:focus+label span,
+.form-control input:valid+label span {
+    color: #9f5542;
+    transform: translateY(-30px);
+}
+
+
+/*-------------------- FORMULÁRIO -------------------------*/
+
+.form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#modal .line,
+#modal2 .line {
+    width: 95%;
+    height: 3px;
+    background-color: #5e2c20;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+
+form h1 {
+    color: #5e2c20;
+    margin-bottom: 10px;
+}
+
+form p {
+    color: #5e2c20;
+    margin-bottom: 20px;
+}
+
+form input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.btn2 {
+    position: relative;
+    display: inline-block;
+    padding: 15px 30px;
+    border: 2px solid #6f9658;
+    text-transform: uppercase;
+    color: #23551b;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 20px;
+    transition: 0.3s;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.btn2::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: calc(100% + 6px);
+    height: calc(100% + 2px);
+    transition: 0.3s ease-out;
+    transform: scaleY(1);
+}
+
+.btn2::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% - 50px);
+    background-color: #23551b;
+    transition: 0.3s ease-out;
+    transform: scaleY(1);
+}
+
+.btn2:hover::before {
+    transform: translateY(-25px);
+    height: 0;
+}
+
+.btn2:hover::after {
+    transform: scaleX(0);
+    transition-delay: 0.15s;
+}
+
+.btn2:hover {
+    border: 2px solid #8bb174;
+}
+
+.btn2 .spn2 {
+    position: relative;
+    z-index: 3;
+    text-decoration: none;
+    border: none;
+    background-color: transparent;
+}
+
+
+form a {
+    color: #8bb174;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+form a:hover {
+    text-decoration: underline;
+}
+
+.hide {
+    display: none;
+}
+
+.custom-select-wrapper {
+    position: relative;
+    width: 90%;
+}
+
+.est-ttl {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    color: #5e2c20;
+}
+
+#regiao {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid #5e2c20;
+    border-radius: 8px;
+    padding: 10px 40px 10px 10px;
+    width: 100%;
+    font-size: 1rem;
+    color: #5e2c20;
+    cursor: pointer;
+    outline: none;
+    transition: border-bottom-color 0.3s;
+}
+
+#regiao:focus {
+    border-bottom-color: #8bb174;
+}
+
+#regiao option {
+    background-color: #fbe6dc;
+    color: #5e2c20;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(94, 44, 32, 0.2);
+}
+
+#regiao option:hover,
+#regiao option:checked {
+    background-color: #8bb174;
+    color: #fbe6dc;
+}
+
+
+.custom-select-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #5e2c20;
+    font-size: 1.2rem;
+    transition: transform 0.4s ease-out;
+}
+
+.custom-select-icon.rotated {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+
+/*-------------------- CHECKBOX FORM IDADE -------------------------*/
+
+.radio-group {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: start;
+    padding-bottom: 20px;
+}
+
+.neon-checkbox.radio-option {
+    --size: 30px;
+    position: relative;
+    width: auto;
+    height: auto;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+}
+
+.radio-option .option-text {
+    color: #173315;
+    font-size: 1em;
+    font-weight: 500;
+    text-shadow: 0 0 3px var(--primary);
+}
+
+.neon-checkbox input:checked~.option-text {
+    color: var(--primary);
+    text-shadow: 0 0 5px var(--primary), 0 0 50px var(--primary-light);
+}
+
+.neon-checkbox {
+    /* color: #6f9658; */
+    --primary: #8bb174;
+    --primary-dark: #6f9658;
+    --primary-light: #23551b;
+    --size: 30px;
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    gap: 10px;
+}
+
+.neon-checkbox input {
+    display: none;
+    width: var(--size);
+    height: var(--size);
+}
+
+.neon-checkbox__frame {
+    flex-shrink: 0;
+    width: var(--size);
+    height: var(--size);
+    position: relative;
+}
+
+.neon-checkbox__box {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 4px;
+    border: 2px solid var(--primary-dark);
+    transition: all 0.4s ease;
+}
+
+.neon-checkbox__check-container {
+    position: absolute;
+    inset: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.neon-checkbox__check {
+    width: 80%;
+    height: 80%;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    transform-origin: center;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-checkbox__glow {
+    width: 100%;
+    position: absolute;
+    inset: -2px;
+    border-radius: 6px;
+    background: var(--primary);
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(1.2);
+    transition: all 0.4s ease;
+}
+
+.neon-checkbox__borders {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.neon-checkbox__borders span {
+    position: absolute;
+    width: 40px;
+    height: 1px;
+    background: var(--primary);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.neon-checkbox__borders span:nth-child(1) {
+    top: 0;
+    left: -100%;
+    animation: borderFlow1 2s linear infinite;
+}
+
+.neon-checkbox__borders span:nth-child(2) {
+    top: -100%;
+    right: 0;
+    width: 1px;
+    height: 40px;
+    animation: borderFlow2 2s linear infinite;
+}
+
+.neon-checkbox__borders span:nth-child(3) {
+    bottom: 0;
+    right: -100%;
+    animation: borderFlow3 2s linear infinite;
+}
+
+.neon-checkbox__borders span:nth-child(4) {
+    bottom: -100%;
+    left: 0;
+    width: 1px;
+    height: 40px;
+    animation: borderFlow4 2s linear infinite;
+}
+
+.neon-checkbox__particles span {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    box-shadow: 0 0 6px var(--primary);
+}
+
+.neon-checkbox__rings {
+    position: absolute;
+    inset: -20px;
+    pointer-events: none;
+}
+
+.neon-checkbox__rings .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--primary);
+    opacity: 0;
+    transform: scale(0);
+}
+
+.neon-checkbox__sparks span {
+    position: absolute;
+    width: 20px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--primary), transparent);
+    opacity: 0;
+}
+
+
+/*-------------------- HOVER EFFECTS -------------------------*/
+
+.neon-checkbox:hover .neon-checkbox__box {
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+
+/*-------------------- CHECAR ESTADO -------------------------*/
+
+.neon-checkbox input:checked~.neon-checkbox__frame .neon-checkbox__box {
+    border-color: var(--primary);
+    background: rgba(0, 255, 170, 0.1);
+}
+
+.neon-checkbox input:checked~.neon-checkbox__frame .neon-checkbox__check {
+    stroke-dashoffset: 0;
+    transform: scale(1.1);
+}
+
+.neon-checkbox input:checked~.neon-checkbox__frame .neon-checkbox__glow {
+    opacity: 0.2;
+}
+
+.neon-checkbox input:checked~.neon-checkbox__frame .neon-checkbox__borders span {
+    opacity: 1;
+}
+
+/* Particle Animations */
+.neon-checkbox input:checked~.neon-checkbox__frame .neon-checkbox__particles span {
+    animation: particleExplosion 0.6s ease-out forwards;
+}
+
+.neon-checkbox input:checked~.neon-checkbox__frame .neon-checkbox__rings .ring {
+    animation: ringPulse 0.6s ease-out forwards;
+}
+
+.neon-checkbox input:checked~.neon-checkbox__frame .neon-checkbox__sparks span {
+    animation: sparkFlash 0.6s ease-out forwards;
+}
+
+
+/*-------------------- ANIMAÇÕES -------------------------*/
+
+@keyframes borderFlow1 {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(200%);
+    }
+}
+
+@keyframes borderFlow2 {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(200%);
+    }
+}
+
+@keyframes borderFlow3 {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-200%);
+    }
+}
+
+@keyframes borderFlow4 {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-200%);
+    }
+}
+
+@keyframes particleExplosion {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(calc(-50% + var(--x, 20px)),
+                calc(-50% + var(--y, 20px))) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes ringPulse {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkFlash {
+    0% {
+        transform: rotate(var(--r, 0deg)) translateX(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: rotate(var(--r, 0deg)) translateX(30px) scale(0);
+        opacity: 0;
+    }
+}
+
+
+/*-------------------- PARTICLE POSITIONS -------------------------*/
+
+.neon-checkbox__particles span:nth-child(1) {
+    --x: 25px;
+    --y: -25px;
+}
+
+.neon-checkbox__particles span:nth-child(2) {
+    --x: -25px;
+    --y: -25px;
+}
+
+.neon-checkbox__particles span:nth-child(3) {
+    --x: 25px;
+    --y: 25px;
+}
+
+.neon-checkbox__particles span:nth-child(4) {
+    --x: -25px;
+    --y: 25px;
+}
+
+.neon-checkbox__particles span:nth-child(5) {
+    --x: 35px;
+    --y: 0px;
+}
+
+.neon-checkbox__particles span:nth-child(6) {
+    --x: -35px;
+    --y: 0px;
+}
+
+.neon-checkbox__particles span:nth-child(7) {
+    --x: 0px;
+    --y: 35px;
+}
+
+.neon-checkbox__particles span:nth-child(8) {
+    --x: 0px;
+    --y: -35px;
+}
+
+.neon-checkbox__particles span:nth-child(9) {
+    --x: 20px;
+    --y: -30px;
+}
+
+.neon-checkbox__particles span:nth-child(10) {
+    --x: -20px;
+    --y: 30px;
+}
+
+.neon-checkbox__particles span:nth-child(11) {
+    --x: 30px;
+    --y: 20px;
+}
+
+.neon-checkbox__particles span:nth-child(12) {
+    --x: -30px;
+    --y: -20px;
+}
+
+
+/*-------------------- SPARK ROTATIONS -------------------------*/
+
+.neon-checkbox__sparks span:nth-child(1) {
+    --r: 0deg;
+    top: 50%;
+    left: 50%;
+}
+
+.neon-checkbox__sparks span:nth-child(2) {
+    --r: 90deg;
+    top: 50%;
+    left: 50%;
+}
+
+.neon-checkbox__sparks span:nth-child(3) {
+    --r: 180deg;
+    top: 50%;
+    left: 50%;
+}
+
+.neon-checkbox__sparks span:nth-child(4) {
+    --r: 270deg;
+    top: 50%;
+    left: 50%;
+}
+
+
+/*-------------------- RING DELAYS -------------------------*/
+
+.neon-checkbox__rings .ring:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.neon-checkbox__rings .ring:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.neon-checkbox__rings .ring:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+@media (max-width: 600px) {
+    .texto-boas-vindas{
+        width: 60%;
+        font-size: 1.1rem;
+    }
+}

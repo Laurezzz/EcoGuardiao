@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoGuardião Sua localização</title>
+    <link rel="stylesheet" href="localizacao.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <header>
+        <a href="../index.html">
+            <div class="esq">
+                <img class="logoEco" src="/imgs/logoEco.png" alt="">
+                <img class="logoNome" src="/imgs/name.png" alt="">
+            </div>
+        </a>
+        <div class="mid">
+            <ul>
+                <a href="localizacao.html">
+                    <li class="pgn">Minha localização</li>
+                </a>
+                <div class="bar"></div>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-main-link">Jogos</a>
+                    <ul class="dropdown-content">
+                        <li><a href="../jogos/jogos.html">Jogar Níveis</a></li>
+                        <div class="line"></div>
+                        <li><a href="../jogos/rank/rank.html">Ranking</a></li>
+                    </ul>
+                </li>
+                <div class="bar"></div>
+                <a href="../config/config.html">
+                    <li>Configurações</li>
+                </a>
+                <div class="bar"></div>
+                <a href="../check/check.html">
+                    <li>Checklist</li>
+                </a>
+            </ul>
+        </div>
+        <div class="dir">
+            <h2 id="name"></h2>
+            <i class="bi bi-person-fill"></i>
+        </div>
+    </header>
+    <main>
+        <div class="esq">
+            <div class="select-regiao-wrapper">
+                <label for="regiaoSelect" class="select-label">Selecione uma Região:</label>
+                <div class="custom-select-wrapper regiao-select">
+                    <select id="regiaoSelect">
+                        <option value="" disabled selected>Carregando...</option>
+                        <option value="Norte">Norte</option>
+                        <option value="Nordeste">Nordeste</option>
+                        <option value="Centro-Oeste">Centro-Oeste</option>
+                        <option value="Sudeste">Sudeste</option>
+                        <option value="Sul">Sul</option>
+                    </select>
+                </div>
+            </div>
+
+            <img class="mapa" id="map" src="/imgs/maps/MAPA.png" alt="Mapa do Brasil">
+            <div class="localizacao">
+                <img src="/imgs/icons/starIcon.png" alt="Ícone de estrela">
+                <h3 id="localizationTitle1">Região Indefinida</h3>
+            </div>
+        </div>
+        <div class="dir">
+            <div class="localizacao">
+                <img src="/imgs/icons/starIcon.png" alt="">
+                <h3 id="localizationTitle2">Lorem ipsum</h3>
+            </div>
+            <p id="estDescription">Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus quisquam at
+                minus eos deserunt
+                expedita atque, nihil iusto dolor labore sed debitis quas, impedit cum voluptate ducimus. Fugit, qui
+                non.
+
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis corporis dolore placeat provident
+                repellat? Maxime mollitia ipsum officia numquam eveniet nesciunt, eum perspiciatis, possimus ratione
+                fugit asperiores culpa odio dolorum.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis alias ut cupiditate modi aut.
+                Pariatur est, ratione ut quam quod quis perspiciatis esse obcaecati, sapiente quae minus, incidunt velit
+                architecto.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi itaque et consectetur! Officiis
+                expedita pariatur nobis natus sequi obcaecati aliquid cum autem. Animi nihil perspiciatis obcaecati non
+                esse nostrum pariatur.
+            </p>
+        </div>
+    </main>
+    <script src="localizacao.js"></script>
+</body>
+
+</html>

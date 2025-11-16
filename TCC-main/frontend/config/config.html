@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoGuardião Sua localização</title>
+    <link rel="stylesheet" href="config.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <header>
+        <a href="../index.html">
+            <div class="esq">
+                <img class="logoEco" src="/imgs/logoEco.png" alt="">
+                <img class="logoNome" src="/imgs/name.png" alt="">
+            </div>
+        </a>
+        <div class="mid">
+            <ul>
+                <a href="../localizacao/localizacao.html">
+                    <li>Minha localização</li>
+                </a>
+                <div class="bar"></div>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-main-link">Jogos</a>
+                    <ul class="dropdown-content">
+                        <li><a href="../jogos/jogos.html">Jogar Níveis</a></li>
+                        <div class="line"></div>
+                        <li><a href="../jogos/rank/rank.html">Ranking</a></li>
+                    </ul>
+                </li>
+                <div class="bar"></div>
+                <a href="config.html">
+                    <li class="pgn">Configurações</li>
+                </a>
+                <div class="bar"></div>
+                <a href="../check/check.html">
+                    <li>Checklist</li>
+                </a>
+            </ul>
+        </div>
+        <div class="dir">
+            <h2 id="name"></h2>
+            <i class="bi bi-person-fill"></i>
+        </div>
+    </header>
+    <main>
+        <div class="esq">
+            <div class="title">
+                <i class="bi bi-person-fill"></i>
+                <h1>Usuário</h1>
+            </div>
+            <div class="container">
+                <div class="edit-input">
+                    <p>Nome</p>
+                    <div class="div-input">
+                        <input type="text" id="inputNome" disabled>
+                        <i class="bi bi-pencil-fill edit-icon" data-field="nome" data-type="text"></i>
+                    </div>
+                </div>
+                <div class="edit-input">
+                    <p>Faixa Etária</p>
+                    <div class="div-input">
+                        <input type="text" id="inputFaixaEtaria" disabled>
+                        <i class="bi bi-pencil-fill edit-icon" data-field="idade" data-type="select-idade"></i>
+                    </div>
+                </div>
+                <div class="edit-input">
+                    <p>E-mail</p>
+                    <div class="div-input">
+                        <input type="email" id="inputEmail" disabled>
+                        <i class="bi bi-pencil-fill edit-icon" data-field="email" data-type="email"></i>
+                    </div>
+                </div>
+                <div class="edit-input">
+                    <p>Senha</p>
+                    <div class="div-input">
+                        <input type="password" id="inputSenha" disabled value="********">
+                        <i class="bi bi-pencil-fill edit-icon" data-field="senha" data-type="password"></i>
+                    </div>
+                </div>
+                <div class="edit-input">
+                    <p>Região</p>
+                    <div class="div-input">
+                        <input type="text" id="inputRegiao" disabled>
+                        <i class="bi bi-pencil-fill edit-icon" data-field="estado_id" data-type="select-regiao"></i>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <button id="btnLogout" class="btn-logout"><i class="bi bi-box-arrow-right"></i> Sair</button>
+                    <button id="btnDeletarConta" class="btn-delete"><i class="bi bi-trash-fill"></i> Deletar
+                        Conta</button>
+                </div>
+            </div>
+
+            <div id="editModal" class="modal">
+                <div class="modal-content">
+                    <h2 id="modalTitle">Editar Campo</h2>
+
+                    <div id="modalInputContainer">
+                        <input type="text" id="modalInput">
+                    </div>
+
+                    <div id="modalSelectContainer">
+                    </div>
+
+                    <div class="buttons">
+                        <button id="modalCancelar" class="btn-cancelar">Cancelar</button>
+                        <button id="modalSalvar" class="btn-salvar">Salvar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="dir">
+            <div class="title">
+                <i class="bi bi-controller"></i>
+                <h1>Jogos</h1>
+            </div>
+            <div class="container">
+                <h2>Nível atual: <span id="currentLevel">Carregando...</span></h2>
+                <div class="niveis">
+                    <div class="niveis-esq" id="levelsContainerEsquerda">
+                    </div>
+                    <div class="niveis-dir" id="levelsContainerDireita">
+                    </div>
+                </div>
+                <div class="estrelas-qtd">
+                    <h2>Suas estrelas:</h2>
+                    <div class="estrelas">
+                        <i class="bi bi-star-fill"></i>
+                        <p id="qtyStar">0 estrelas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="config.js"></script>
+</body>
+
+</html>

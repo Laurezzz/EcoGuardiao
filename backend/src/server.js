@@ -71,6 +71,7 @@ app.post('/login', (req, res) => {
     });
 });
 
+
 // -------------------------> OBTER PERFIL COMPLETO (ID) <------------------------------
 
 app.get('/perfil/:id', (req, res) => {
@@ -116,6 +117,7 @@ app.get('/usuarios', (req, res) => {
         res.json({ success: true, usuarios: results });
     });
 });
+
 
 //-------------------------> OBTER USUÁRIOS POR ID <------------------------------
 
@@ -164,7 +166,9 @@ app.get('/estados', (req, res) => {
     });
 });
 
+
 //-------------------------> EDITAR USUÁRIOS <------------------------------
+
 app.put('/usuarios/atualizar/:id', (req, res) => {
     const { id } = req.params;
     const body = req.body; 
@@ -320,7 +324,9 @@ app.post('/registrar_progresso', (req, res) => {
     });
 });
 
+
 //-------------------------> ROTA DO RANKING GERAL <------------------------------
+
 app.get('/ranking', (req, res) => {
     const query = `
         SELECT 
@@ -413,7 +419,9 @@ app.delete('/usuarios/deletar/:id', (req, res) => {
     });
 });
 
+
 //-------------------------> OBTER PROGRESSO DO CHECKLIST <------------------------------
+
 app.get('/progresso_checklist/:userId', (req, res) => {
     const { userId } = req.params;
 
@@ -428,7 +436,9 @@ app.get('/progresso_checklist/:userId', (req, res) => {
     });
 });
 
+
 //-------------------------> REGISTRO E ATUALIZAÇÃO DO CHECKLIST <------------------------------
+
 app.post('/registrar_checklist', (req, res) => {
     const { userId, itemId, concluido, estrelasValor } = req.body; 
     const estrelasGanhadas = estrelasValor || 3; 

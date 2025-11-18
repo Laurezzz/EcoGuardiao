@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 this.checked = false;
                 lastChecked = null;
             } else {
-                lastChecked = this;
+                 lastChecked = this;
             }
         });
     });

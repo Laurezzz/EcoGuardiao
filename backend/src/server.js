@@ -451,7 +451,7 @@ app.post('/registrar_checklist', (req, res) => {
         ON DUPLICATE KEY UPDATE estrelas = VALUES(estrelas), concluido = VALUES(concluido);
     `;
 
-    db.query(upsertQuery, [userId, itemId, estrelasParaSalvar, statusConcluido, estrelasParaSalvar, statusConcluido], (err, result) => {
+    db.query(upsertQuery, [userId, itemId, estrelasParaSalvar, statusConcluido], (err, result) => {
         if (err) {
             console.error('Erro ao salvar checklist:', err);
             return res.status(500).json({ success: false, message: 'Erro interno ao salvar progresso.' });
